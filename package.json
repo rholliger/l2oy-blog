@@ -5,38 +5,37 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.5.1",
-    "@fortawesome/free-brands-svg-icons": "^6.5.1",
-    "@fortawesome/free-regular-svg-icons": "^6.5.1",
-    "@fortawesome/free-solid-svg-icons": "^6.5.1",
-    "@fortawesome/react-fontawesome": "^0.2.0",
-    "@sanity/block-content-to-react": "^3.0.0",
-    "@sanity/client": "^6.9.1",
-    "@sanity/image-url": "^1.0.1",
-    "dayjs": "^1.10.7",
-    "highlight.js": "^11.4.0",
-    "next": "15.0.3",
-    "polished": "^4.1.4",
-    "react": "19.0.0-rc-66855b96-20241106",
-    "react-dom": "19.0.0-rc-66855b96-20241106",
-    "styled-components": "^6.1.1",
+    "@fortawesome/fontawesome-svg-core": "^7.2.0",
+    "@fortawesome/free-brands-svg-icons": "^7.2.0",
+    "@fortawesome/free-regular-svg-icons": "^7.2.0",
+    "@fortawesome/free-solid-svg-icons": "^7.2.0",
+    "@fortawesome/react-fontawesome": "^3.2.0",
+    "@portabletext/react": "^6.0.2",
+    "@sanity/client": "^7.16.0",
+    "@sanity/image-url": "^2.0.3",
+    "dayjs": "^1.11.19",
+    "highlight.js": "^11.11.1",
+    "next": "16.1.6",
+    "polished": "^4.3.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "styled-components": "^6.3.11",
     "use-dark-mode": "^2.3.1"
   },
   "devDependencies": {
-    "@types/node": "20.10.4",
-    "@types/react": "npm:types-react@19.0.0-rc.1",
-    "@types/styled-components": "^5.1.19",
-    "eslint": "8.55.0",
-    "eslint-config-next": "15.0.3",
-    "prettier": "3.1.0",
-    "typescript": "5.3.3"
+    "@types/node": "25.3.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.3",
+    "eslint-config-next": "16.1.6",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
   },
   "resolutions": {
-    "styled-components": "^6",
-    "@types/react": "npm:types-react@19.0.0-rc.1"
+    "styled-components": "^6"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

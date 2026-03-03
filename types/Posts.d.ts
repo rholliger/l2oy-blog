@@ -1,4 +1,4 @@
-import { SanityImageSource } from '@sanity/image-url/lib/types/types'
+import { SanityImageSource } from '@sanity/image-url'
 
 export interface Posts {
   posts: IPost[]
@@ -17,6 +17,6 @@ export interface IPost {
   mainImage?: SanityImageSource & { alt: string }
   publishedAt?: string
   author: Author
-  body: Array
+  body: unknown[]
   onlyAccessibleThroughLink: boolean
 }

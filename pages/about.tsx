@@ -6,7 +6,7 @@ import PostContent from '../components/PostContent'
 import { getBio } from '../sanity/api'
 import { urlFor } from '../sanity/utils'
 import SocialButtons from '../components/SocialButtons'
-import { SanityImageSource } from '@sanity/image-url/lib/types/types'
+import { SanityImageSource } from '@sanity/image-url'
 import MetaTags from '../components/MetaTags'
 
 interface AuthorProps {

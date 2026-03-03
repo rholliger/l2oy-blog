@@ -4,7 +4,7 @@ import { ellipsis } from 'polished'
 import Link from 'next/link'
 
 import { urlFor } from '../sanity/utils'
-import { SanityImageSource } from '@sanity/image-url/lib/types/types'
+import { SanityImageSource } from '@sanity/image-url'
 import useBreakpoints, { Breakpoint } from '../hooks/useBreakpoints'
 import { formattedDate } from '../utils/dates'
 import CategoryTags from './CategoryTags'
