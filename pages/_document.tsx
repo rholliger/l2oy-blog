@@ -39,8 +39,28 @@ export default class MyDocument extends Document {
 
   render() {
     return (
-      <Html lang="en">
+      <Html lang="en" suppressHydrationWarning>
         <Head>
+          <style>{`
+            html {
+              background-color: #ecf0f1;
+              color: #172417;
+              color-scheme: light;
+            }
+            html.dark {
+              background-color: #121212;
+              color: #ecf0f1;
+              color-scheme: dark;
+            }
+            html.light {
+              background-color: #ecf0f1;
+              color: #172417;
+              color-scheme: light;
+            }
+            body {
+              background-color: transparent;
+            }
+          `}</style>
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link
             rel="preconnect"

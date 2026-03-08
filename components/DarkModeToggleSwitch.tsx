@@ -1,5 +1,6 @@
 import styled, { css } from 'styled-components'
-import useDarkMode from 'use-dark-mode'
+import { useEffect, useState } from 'react'
+import { useTheme } from 'next-themes'
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
@@ -65,24 +66,38 @@ const StyledIcon = styled(FontAwesomeIcon)`
 `
 
 const ModeToggle = () => {
-  const darkMode = useDarkMode()
+  const [mounted, setMounted] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return null
+  }
+
+  const toggleTheme = () => {
+    setTheme(isDark ? 'light' : 'dark')
+  }
 
   return (
     <span>
-      <IconContainer onClick={darkMode.toggle}>
+      <IconContainer onClick={toggleTheme}>
         <StyledIcon icon={faSun} />
       </IconContainer>
       <Switch htmlFor="darkmode-toggle">
         <input
           id="darkmode-toggle"
           type="checkbox"
-          onChange={darkMode.toggle}
-          checked={darkMode.value}
+          onChange={toggleTheme}
+          checked={isDark}
           aria-labelledby="darkmode-toggle"
         />
         <Slider />
       </Switch>
-      <IconContainer onClick={darkMode.toggle}>
+      <IconContainer onClick={toggleTheme}>
         <StyledIcon icon={faMoon} />
       </IconContainer>
     </span>

@@ -3,7 +3,7 @@ import type { AppProps } from 'next/app'
 import Head from 'next/head'
 import { StyleSheetManager, ThemeProvider } from 'styled-components'
 import isPropValid from '@emotion/is-prop-valid'
-import useDarkMode from 'use-dark-mode'
+import { ThemeProvider as NextThemesProvider, useTheme } from 'next-themes'
 
 import GlobalStyle from '../styles/globalStyles'
 import { darkTheme, lightTheme } from '../styles/themes'
@@ -22,10 +22,22 @@ function shouldForwardProp(propName: any, target: any) {
 }
 
 const MyApp: FC<AppProps> = ({ Component, pageProps }) => {
-  const [isMounted, setIsMounted] = useState(false)
-  const darkMode = useDarkMode(false)
+  return (
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange>
+      <AppTheme Component={Component} pageProps={pageProps} />
+    </NextThemesProvider>
+  )
+}
 
-  const theme = darkMode.value ? darkTheme : lightTheme
+const AppTheme: FC<AppProps> = ({ Component, pageProps }) => {
+  const [isMounted, setIsMounted] = useState(false)
+  const { resolvedTheme } = useTheme()
+
+  const theme = resolvedTheme === 'dark' ? darkTheme : lightTheme
 
   useEffect(() => {
     setIsMounted(true)
