@@ -33,7 +33,9 @@ const MyApp: FC<AppProps> = ({ Component, pageProps }) => {
   )
 }
 
-const AppTheme: FC<AppProps> = ({ Component, pageProps }) => {
+type AppThemeProps = Pick<AppProps, 'Component' | 'pageProps'>
+
+const AppTheme: FC<AppThemeProps> = ({ Component, pageProps }) => {
   const [isMounted, setIsMounted] = useState(false)
   const { resolvedTheme } = useTheme()
 
